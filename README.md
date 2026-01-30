@@ -1,16 +1,102 @@
-# React + Vite
+🌦️ Weather App (React Mini Project)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and interactive React Weather Application that allows users to search for a city and view current weather details such as temperature, humidity, and conditions, with dynamic images and clean UI styling.
 
-Currently, two official plugins are available:
+🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔍 Search weather by city name
 
-## React Compiler
+🌡️ Displays:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Current temperature
 
-## Expanding the ESLint configuration
+Max & Min temperature
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Humidity
+
+Feels-like temperature
+
+Weather description
+
+🖼️ Dynamic weather images based on conditions
+
+⚠️ Error handling for invalid city names
+
+🎨 Clean and responsive UI using Material UI
+
+🔒 Environment variables used for API key (safe & secure)
+
+🛠️ Tech Stack
+
+React (Vite)
+
+Material UI (MUI)
+
+OpenWeather API
+
+CSS
+
+📂 Project Structure
+src/
+ ├─ assets/              # Weather images
+ │─ SearchBox.jsx
+ │─ InfoBox.jsx
+ ├─ SearchBox.css
+ ├─ InfoBox.css
+ ├─ App.jsx
+ └─ main.jsx
+
+ 🌐 API Used
+
+OpenWeather Geocoding API
+
+OpenWeather Current Weather API
+
+The app first converts a city name into coordinates (latitude & longitude), then fetches weather data using those coordinates.
+
+🔐 Environment Setup
+
+Create a .env file in the root of the project:
+
+VITE_WEATHER_API_KEY=your_api_key_here
+
+▶️ How to Run Locally
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+
+Open your browser at:
+
+http://localhost:5173
+
+🧠 Implementation Notes
+
+City validation is done to avoid fuzzy or incorrect API matches
+
+Images are stored locally in assets/ to prevent UI breakage from external URLs
+
+Conditional rendering is used to update images based on weather data
+
+Error states are handled gracefully with user-friendly messages
+
+📌 Possible Improvements
+
+Add loading spinner
+
+Add country selection
+
+Show weather icons
+
+Support dark mode
+
+Add forecast (5-day weather)
+
+👨‍💻 Author
+
+Ayush Rawat
+React Mini Project — built for learning and practice
+
+
