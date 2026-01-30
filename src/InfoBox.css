@@ -1,0 +1,266 @@
+/* InfoBox.css */
+.weather-card {
+  margin-top: 35px;
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.weather-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+  z-index: 1;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.weather-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3) !important;
+}
+
+.weather-card .MuiCardActionArea-root {
+  cursor: default;
+}
+
+.weather-image {
+  object-fit: cover;
+  filter: brightness(0.85) contrast(1.1);
+  transition: all 0.4s ease;
+  height: 140px !important;
+}
+
+.weather-card:hover .weather-image {
+  filter: brightness(1) contrast(1.15);
+  transform: scale(1.05);
+}
+
+.weather-card .MuiCardContent-root {
+  padding: 25px 20px 22px 20px !important;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,1));
+}
+
+.city-name {
+  color: #667eea !important;
+  font-weight: 700 !important;
+  text-align: center;
+  margin-bottom: 20px !important;
+  font-size: 24px !important;
+  letter-spacing: 2.5px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.city-name::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+.weather-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.weather-info .MuiTypography-root {
+  color: #444 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.06), rgba(118, 75, 162, 0.06));
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+}
+
+.weather-info .MuiTypography-root::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #667eea, #764ba2);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.weather-info .MuiTypography-root:hover::before {
+  transform: scaleY(1);
+}
+
+.weather-info .MuiTypography-root:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.12), rgba(118, 75, 162, 0.12));
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+/* First 4 items in 2x2 grid */
+.weather-info .MuiTypography-root:nth-child(1),
+.weather-info .MuiTypography-root:nth-child(2),
+.weather-info .MuiTypography-root:nth-child(3),
+.weather-info .MuiTypography-root:nth-child(4) {
+  /* Regular grid items */
+}
+
+/* Feels Like - centered and full width */
+.weather-info .MuiTypography-root:nth-child(5) {
+  grid-column: 1 / -1;
+  max-width: 60%;
+  margin: 0 auto;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(168, 155, 254, 0.1), rgba(108, 92, 231, 0.1));
+}
+
+.weather-info .MuiTypography-root:nth-child(1):hover::before {
+  background: linear-gradient(180deg, #ff6b6b, #ee5a6f);
+}
+
+.weather-info .MuiTypography-root:nth-child(2):hover::before {
+  background: linear-gradient(180deg, #ff8787, #ff6b6b);
+}
+
+.weather-info .MuiTypography-root:nth-child(3):hover::before {
+  background: linear-gradient(180deg, #4ecdc4, #44a08d);
+}
+
+.weather-info .MuiTypography-root:nth-child(4):hover::before {
+  background: linear-gradient(180deg, #3498db, #2980b9);
+}
+
+.weather-info .MuiTypography-root:nth-child(5):hover::before {
+  background: linear-gradient(180deg, #a29bfe, #6c5ce7);
+}
+
+.description {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-style: italic !important;
+  color: #764ba2 !important;
+  text-transform: capitalize;
+  font-size: 15px !important;
+  padding: 14px 18px !important;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.12), rgba(118, 75, 162, 0.12)) !important;
+  border: 2px solid rgba(102, 126, 234, 0.2) !important;
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+  margin-top: 6px !important;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.description::before {
+  content: '☁️';
+  position: absolute;
+  left: 18px;
+  font-size: 18px;
+  opacity: 0.6;
+}
+
+.description::after {
+  content: '☁️';
+  position: absolute;
+  right: 18px;
+  font-size: 18px;
+  opacity: 0.6;
+}
+
+.description:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.18), rgba(118, 75, 162, 0.18)) !important;
+  border-color: rgba(102, 126, 234, 0.4) !important;
+  transform: scale(1.02);
+}
+
+@media (max-width: 600px) {
+  .weather-card {
+    max-width: 100%;
+  }
+  
+  .weather-info {
+    gap: 8px;
+  }
+
+  .weather-info .MuiTypography-root {
+    font-size: 13px !important;
+    padding: 11px 12px;
+    min-height: 42px;
+  }
+
+  .weather-info .MuiTypography-root:nth-child(5) {
+    max-width: 70%;
+  }
+
+  .city-name {
+    font-size: 20px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .description {
+    font-size: 14px !important;
+    padding: 12px 16px !important;
+  }
+
+  .description::before,
+  .description::after {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 450px) {
+  .weather-info .MuiTypography-root {
+    font-size: 12px !important;
+    padding: 10px 11px;
+  }
+
+  .weather-info .MuiTypography-root:nth-child(5) {
+    max-width: 80%;
+  }
+}
+
+@media (max-width: 400px) {
+  .weather-info {
+    grid-template-columns: 1fr;
+  }
+  
+  .weather-info .MuiTypography-root:nth-child(5) {
+    max-width: 100%;
+  }
+}

@@ -1,13 +1,12 @@
-import './App.css';
 import SearchBox from './SearchBox';
+import './App.css';
 
 function App() {
-
   return (
-    <>
-     <SearchBox/>
-    </>
-  )
+    <div className="app">
+      <SearchBox />
+    </div>
+  );
 }
 
-export default App
+export default App;
